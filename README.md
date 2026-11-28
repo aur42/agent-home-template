@@ -2,28 +2,28 @@
 
 This repository is the home base for my AI assistants. It holds who I am, how I want to be helped, and what my tools have learned about me — in files I can read, backed by a database I own.
 
-## Which store is canonical
+## The database and these files
 
-**The database is canonical.** The Markdown files here are the human-readable layer: easy to read, edit and diff. The database (Supabase, schema in `db/`) is the store of record — structured, queryable, and protected by owner-only row-level security. When a file and the database disagree, the database wins, and the file gets regenerated or corrected.
+**The database is the default store** — Supabase, the one set up with this home — and the files here are its human-readable layer: easy to read, edit and diff. If a file and the database ever disagree, your AI surfaces both and asks — it never silently overwrites one with the other. The database is a default, not a lock-in: these files stand on their own, and your AI can work from them alone if you ever choose a different store.
 
 ## What lives where
 
-- `USER.md` — who I am. `IDENTITY.md` — names and handles for me and my assistant.
-- `SOUL.md` — the assistant's persona. `AGENTS.md` — how the assistant should work.
+- `README.md` — this file: the map of the home, and the rules every AI reads first.
+- `USER.md` — who I am.
 - `MEMORY.md` — curated long-term memory (the distilled version; the full store is the database).
-- `DECISIONS.md` — the choices set for you at setup, and the open choices to settle later, one at a time.
+- `AGENTS.md` — how the assistant should work.
+- `SOUL.md` — the assistant's persona.
 - `CONNECT.md` — the paste blocks that point each of my AI tools at this repo and database.
 - `agent.config.json` — non-secret config only: project reference and public URL. **No keys, ever.**
-- `db/` — the database schema and migrations.
-- `tools/import_md.py` — imports existing Markdown memory files into the database.
-- `tools/export_home.py` — exports your whole database back out to plain Markdown — take your home anywhere, any time.
+- `.env.example` — the shape of the local `.env` file where keys live, kept out of this repo by `.gitignore`.
 
 ## Rules for any AI tool reading this
 
 1. Read `AGENTS.md`, `USER.md`, `SOUL.md` and `MEMORY.md` before doing anything else.
 2. Write durable facts about me to the database (`memories` table), not just into chat. Keep `MEMORY.md` as the curated summary.
-3. What you learn about me stays here, under my keys. Never copy it anywhere else.
-4. Never ask for, print, or commit credentials. Keys live only in a local `.env` file (see `.env.example`), which `.gitignore` keeps out of this repo.
+3. Decisions live in MEMORY.md's Decisions section; when one is reversed, the old line is struck through, never deleted.
+4. What you learn about me stays here, under my keys. Never copy it anywhere else.
+5. Never ask for, print, or commit credentials. Keys live only in a local `.env` file (see `.env.example`), which `.gitignore` keeps out of this repo.
 
 ## Check it yourself — and what "private" honestly means
 
@@ -39,4 +39,4 @@ You don't have to take anyone's word for any of this. Three checks you can run y
 
 ## Moving in from scattered files
 
-If you already have memory files from Claude, ChatGPT, Grok or local notes, run `tools/import_md.py` — it loads them into the database so nothing learned so far is lost.
+If you already have memory files from Claude, ChatGPT, Grok or local notes, show them to your AI — it can read them and offer what belongs in MEMORY.md, asking before it adds anything, so nothing learned so far is lost.
